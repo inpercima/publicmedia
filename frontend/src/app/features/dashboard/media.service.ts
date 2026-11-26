@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { inject, Injectable } from '@angular/core';
+import { map, Observable } from 'rxjs';
 
 import { environment } from 'src/environments/environment';
 import { FormModel } from './form.model';
@@ -12,7 +12,7 @@ import { Post } from './post';
 export class MediaService {
   query!: string;
 
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
 
   determineLastPost(formModel: FormModel): Observable<Post> {
     if (formModel.source.value === 'server') {

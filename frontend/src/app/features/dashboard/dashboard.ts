@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -17,7 +17,7 @@ import { Post } from './post';
 import { ResponsePipe } from './response.pipe';
 
 @Component({
-  selector: 'pm-dashboard',
+  selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   imports: [
     DatePipe,
@@ -38,10 +38,8 @@ export class DashboardComponent implements OnInit {
   lastPost: Post | undefined;
   form!: FormGroup<FormModel>;
 
-  constructor(
-    private fb: FormBuilder,
-    public mediaService: MediaService,
-  ) {}
+  private fb = inject(FormBuilder);
+  public mediaService = inject(MediaService);
 
   ngOnInit(): void {
     this.form = this.fb.group({
